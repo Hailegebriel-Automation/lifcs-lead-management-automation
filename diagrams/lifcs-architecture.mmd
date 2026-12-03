@@ -1,0 +1,21 @@
+flowchart TD
+    A[Lead submission] --> B[Make webhook]
+    B --> C[Validate required fields]
+    C --> D[Make Data Store duplicate check]
+    D --> E[Create or reuse CRM record]
+    E --> F[Google Sheets CRM]
+    E --> G[Gmail owner notification]
+    G --> H[Update notification outcome]
+    G -->|Failure| I[Log failure against CRM row]
+    I --> J[Correct cause and controlled resubmission]
+    J --> D
+
+    classDef input fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef process fill:#eef2ff,stroke:#6366f1,color:#312e81
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef alert fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+
+    class A,B input
+    class C,D,E,G,H,J process
+    class F data
+    class I alert

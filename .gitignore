@@ -1,0 +1,31 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary and log files
+*.log
+tmp/
+temp/
+
+# Python artifacts (if used for supporting analysis)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local exports and backups
+*.bak
+*.tmp

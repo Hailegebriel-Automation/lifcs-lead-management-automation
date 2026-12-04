@@ -85,9 +85,9 @@ Further details and planned improvements are in [limitations and roadmap](docs/0
 
 ## Illustrative time-saving model
 
-An example planning model assumes 40 leads per month, 7 minutes of manual handling per lead, and 1.75 minutes of review per lead after automation. Under those assumptions, the estimated difference is **3.5 hours per month**.
+An illustrative scenario assumes 40 leads per month. Before automation, manual work is estimated at 4 minutes per lead (160 minutes) plus 6 minutes of daily follow-up tracking across 20 working days (120 minutes), for 280 minutes total. After automation, the model allows 1 minute of human review per lead (40 minutes) plus 30 minutes for monthly exceptions, for 70 minutes total. The modeled difference is **210 minutes (3.5 hours) per month**, or a 75% reduction in assumed human handling time.
 
-This is an illustrative estimate—not a measured result, client outcome, or guaranteed saving. Actual results depend on lead volume, process design, exception rates, and staff behavior.
+These are planning assumptions, not measured results, client outcomes, or guaranteed savings. The estimate excludes financial value because labor rates and automation operating costs have not been established. Actual results depend on lead volume, process design, exception rates, and staff behavior.
 
 See [the time-savings model](docs/08-time-savings-model.md) for assumptions and calculation.
 
@@ -123,7 +123,10 @@ See [the time-savings model](docs/08-time-savings-model.md) for assumptions and 
 
 **Portfolio status:** Simulated project, documented as a technical case study.
 
-**Contact:** Add your professional email and LinkedIn profile here when ready.
+**Email:** [amsalugabi@gmail.com](mailto:amsalugabi@gmail.com)  
+**LinkedIn:** [Hailegebriel Amsalu](https://www.linkedin.com/in/hailegebriel-amsalu-716a78344)  
+**GitHub:** [Hailegebriel-Automation](https://github.com/Hailegebriel-Automation)  
+**Upwork:** [Professional profile](https://www.upwork.com/freelancers/~01394b25f86e72ec54?mp_source=share)
 
 ---
 

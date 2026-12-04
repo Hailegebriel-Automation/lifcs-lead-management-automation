@@ -2,45 +2,43 @@
 
 ## 1. Purpose
 
-This model shows how to estimate the potential time impact of a lead-intake workflow. It is an illustrative planning calculation only. It is not a measured result from a client, a verified productivity study, or a guarantee of savings.
+This model estimates the potential time impact of the LIFCS workflow using one transparent scenario. It is an illustrative planning calculation only—not a measured result from a client, a verified productivity study, or a guarantee of savings.
 
 ## 2. Example assumptions
 
 | Input | Assumption | Meaning |
 |---|---:|---|
 | Monthly lead volume | 40 leads | Example workload |
-| Manual handling time | 7 minutes per lead | Illustrative time spent on manual intake and recording |
-| Review time after automation | 1.75 minutes per lead | Illustrative human review time after workflow automation |
-
-These assumptions are intentionally visible so a business can replace them with its own baseline measurements.
+| Manual processing | 4 minutes per lead | Time spent entering and recording each lead |
+| Follow-up tracking | 6 minutes/day × 20 working days | Manual tracking effort per month |
+| Human review after automation | 1 minute per lead | Review time retained after workflow automation |
+| Exception handling after automation | 30 minutes/month | Allowance for exceptions and oversight |
 
 ## 3. Calculation
 
-**Manual handling estimate**
+**Before automation**
 
-40 leads × 7 minutes = 280 minutes = 4 hours 40 minutes per month.
+- Lead processing: 40 × 4 minutes = 160 minutes.
+- Follow-up tracking: 6 minutes × 20 working days = 120 minutes.
+- **Total assumed manual effort: 280 minutes (4 hours 40 minutes).**
 
-**Review time after automation estimate**
+**After automation (estimated human effort)**
 
-40 leads × 1.75 minutes = 70 minutes = 1 hour 10 minutes per month.
+- Record review: 40 × 1 minute = 40 minutes.
+- Exception handling: 30 minutes.
+- **Total estimated human effort: 70 minutes (1 hour 10 minutes).**
 
 **Illustrative difference**
 
-280 minutes − 70 minutes = 210 minutes = **3.5 hours per month**.
+280 − 70 = **210 minutes (3.5 hours) per month**.
 
-## 4. Interpretation
+210 ÷ 280 = **75% lower modeled human handling time** under these assumptions.
 
-Under these assumptions, the example workflow could reduce the time spent on the defined handling activities by an estimated 3.5 hours per month. Actual results will depend on:
+## 4. Interpretation and limitations
 
-- The business's real monthly lead volume.
-- Its existing intake and follow-up process.
-- The proportion of incomplete or duplicate submissions.
-- The number and complexity of exceptions.
-- How much human review remains necessary.
-- Staff adoption and process discipline.
-- Time spent maintaining and monitoring the automation.
+This scenario suggests a potential time difference for the activities defined above. It does not demonstrate actual productivity improvement, financial savings, or ROI. Financial value is not calculated because labor rates and automation operating costs have not been established.
 
-Automation does not eliminate the need for human judgement, prompt lead response, or ongoing operational oversight.
+Actual results depend on lead volume, existing processes, incomplete or duplicate submissions, exception rates, required human review, staff adoption, and time spent maintaining the automation. Automation does not remove the need for human judgement or operational oversight.
 
 ## 5. How to measure a real baseline
 
@@ -56,10 +54,6 @@ Before making a client-facing savings claim:
 
 A simple calculation is:
 
-`Estimated time difference = baseline handling time − post-automation handling and review time`
+`Measured time difference = baseline handling time − post-automation handling and review time`
 
 Report both the absolute time difference and the underlying measurements. Do not convert an illustrative model into a claimed client result.
-
-## 6. Important source note
-
-Earlier project research contains alternative time assumptions. This public model deliberately uses one clearly stated example—40 leads per month, 7 minutes of manual handling per lead, and 1.75 minutes of review per lead—so the arithmetic is transparent and internally consistent. It should be replaced with observed data before being used in a business case.

@@ -16,7 +16,7 @@ The prototype connects:
 
 - **Make.com** — workflow orchestration
 - **Webhooks** — lead submission entry point
-- **Make Data Store** — duplicate-checking support
+- **Make Data Store** — duplicate matching using normalized email + normalized service requested
 - **Google Sheets** — lead records and status tracking
 - **Gmail** — business-owner notifications
 
@@ -30,7 +30,7 @@ The demonstration shows the intake flow, validation, duplicate handling, CRM tra
 
 1. Receive a lead through a webhook.
 2. Validate required information.
-3. Check for a previously recorded lead using the configured Data Store logic.
+3. Check for a previously recorded lead using the composite key `normalized_email|normalized_service_requested`. Matching submissions reuse the existing lead ID and CRM row; a different service requested is treated as a separate lead. There is no rolling 30-day expiry comparison.
 4. Create or reuse the relevant Google Sheets CRM record.
 5. Send a notification to the business owner.
 6. Record the notification outcome and log a failure when the notification step errors.
@@ -65,9 +65,9 @@ See [the architecture diagram](diagrams/lifcs-architecture.mmd) and [solution ar
 
 ## Failure and recovery evidence
 
-During a documented test, the Gmail notification step failed because its recipient address was invalid. The failure was recorded against the lead's CRM record. After correcting the recipient and resubmitting the lead, the workflow reused the existing CRM row rather than creating another row, and the notification status became `SENT`.
+During a controlled test, the Gmail notification step failed because its test recipient address was invalid. The CRM record showed `FAILED` with a `BundleValidationError`. After correcting the recipient and manually resubmitting, the workflow reused the same lead ID and CRM row, `duplicate_count` increased from 0 to 1, the notification status became `SENT`, and `error_message` was cleared.
 
-This was a **controlled resubmission**, not proof of a universal automatic retry mechanism or exactly-once email delivery.
+This was a **controlled manual resubmission**, not proof of a universal automatic retry mechanism or exactly-once email delivery. The failure-test switch requires both exact markers (`source = Scene 5 Failure Test` and `normalized_message = LIFCS_CONTROLLED_FAILURE_TEST`) and must be removed or disabled before real use.
 
 See [failure and recovery](docs/06-failure-and-recovery.md) and [testing and validation](docs/05-testing-and-validation.md).
 

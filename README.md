@@ -57,7 +57,7 @@ See [the architecture diagram](diagrams/lifcs-architecture.mmd) and [solution ar
 
 - Webhook-based lead intake
 - Required-field validation
-- Duplicate checking using Make Data Store
+- Composite-key duplicate matching using normalized email + normalized service requested; matching submissions reuse the existing lead ID and CRM row, while different services create separate lead records
 - Google Sheets CRM record creation and reference tracking
 - Gmail business-owner notification
 - Notification outcome tracking (`SENT` / `FAILED`)
@@ -78,8 +78,10 @@ This prototype demonstrates a useful workflow pattern, but it does not establish
 - Exactly-once email delivery is not guaranteed across the separate email-send and CRM-status-update operations.
 - Duplicate protection has not been proven under every possible concurrent-submission condition.
 - The recovery demonstration used a corrected recipient and a controlled resubmission; it is not a universal automatic retry system.
-- The historical error field remained populated after the successful recovery.
-- A test-only condition used to trigger the failure scenario must be removed or disabled before any production use.
+- The latest controlled recovery test reused the same lead ID and CRM row, incremented `duplicate_count` from 0 to 1, changed `notification_status` from `FAILED` to `SENT`, and cleared `error_message`.
+- Duplicate matching is permanent for the composite key; there is no rolling 30-day expiry comparison.
+- The failure-test switch now requires both exact markers (`source = Scene 5 Failure Test` and `normalized_message = LIFCS_CONTROLLED_FAILURE_TEST`). It remains test-only and must be removed or disabled before real use.
+- The updated two-marker failure switch was exercised in a controlled test: the failure was recorded, then corrected manual resubmission reused the same lead ID and CRM row, changed status to `SENT`, and cleared the error.
 
 Further details and planned improvements are in [limitations and roadmap](docs/07-limitations-and-roadmap.md).
 

@@ -35,7 +35,7 @@ The recovery demonstration followed this sequence:
 - The observed duplicate counter was `1`.
 - The notification status changed from `FAILED` to `SENT`.
 - The email was received with subject `LIFCS lead notification — Daniel Brooks`.
-- The historical error message remained populated after recovery.
+- In the latest controlled recovery test, the same lead ID and CRM row were reused, `duplicate_count` increased from 0 to 1, the notification status changed from `FAILED` to `SENT`, and `error_message` was cleared.
 
 ## 4. What the test proves — and what it does not
 
@@ -68,7 +68,11 @@ A production design should explicitly address the possibility that an email is s
 
 ## 6. Test-only behavior
 
-A narrow test condition in the Gmail mapping was used to force a failure for the designated test case by supplying an invalid recipient. This condition exists to demonstrate failure handling. It must be removed or disabled, and the normal recipient mapping re-tested, before any production or client use.
+The failure-test switch is hardened to require both exact markers:
+- `source = Scene 5 Failure Test`
+- `normalized_message = LIFCS_CONTROLLED_FAILURE_TEST`
+
+A controlled post-change test confirmed that the designated failure was captured. After correcting the recipient and manually resubmitting, the same lead ID and CRM row were reused, `duplicate_count` increased from 0 to 1, the notification status became `SENT`, and the error was cleared. This switch remains test-only: remove or disable it and re-test the normal recipient mapping before any production or client use.
 
 ## 7. Related documents
 

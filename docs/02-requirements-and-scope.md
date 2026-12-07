@@ -26,7 +26,7 @@ These statements describe the documented prototype behavior. They do not imply t
 
 1. A lead enters through the webhook.
 2. Required information is validated.
-3. The workflow checks for an existing lead using its configured Data Store logic.
+3. The workflow checks for an existing lead using the composite key `normalized_email|normalized_service_requested`. Matching submissions reuse the existing lead ID and CRM row; a different service requested creates a separate lead record. There is no rolling 30-day expiry comparison.
 4. The workflow creates or reuses the relevant CRM record.
 5. Gmail sends the business-owner notification.
 6. The notification outcome is recorded.
@@ -40,7 +40,7 @@ The exact duplicate matching behavior should be understood from the actual Make 
 |---|---|
 | `SENT` | The demonstrated Gmail notification step completed successfully |
 | `FAILED` | The notification step failed and the failure was recorded |
-| `error_message` | Stores failure detail; in the demonstrated recovery, the earlier error text remained populated after the status changed to `SENT` |
+| `error_message` | Stores failure detail; in the latest controlled recovery test, the error was cleared after the notification status changed from `FAILED` to `SENT` |
 
 A notification status describes the notification outcome. It should not be interpreted as proof that a lead was accepted by the business, contacted by a staff member, or converted into a customer.
 
@@ -48,7 +48,7 @@ A notification status describes the notification outcome. It should not be inter
 
 - Webhook-based lead intake
 - Required-field validation
-- Duplicate checking using Make Data Store
+- Composite-key duplicate matching using normalized email + normalized service requested
 - Google Sheets CRM record creation and row-reference tracking
 - Gmail notification to the business owner
 - Notification status tracking

@@ -26,14 +26,20 @@ The workflow checks that the required lead information is present before creatin
 - Route or stop incomplete submissions according to the scenario's validation rules.
 - Avoid treating an invalid submission as a successfully processed lead.
 
-### Stage 3 — Duplicate-check support
+### Stage 3 — Composite-key duplicate matching
 
-The scenario consults Make Data Store as part of its duplicate-check process.
+The scenario uses Make Data Store with a composite key formed from normalized email and normalized service requested:
 
-**Expected behavior**
-- Check whether the incoming lead appears to have been recorded already.
-- Use the configured result to guide the next processing path.
-- Avoid claiming a particular composite key or universal concurrency guarantee unless verified directly in the scenario configuration and tested.
+`normalized_email|normalized_service_requested`
+
+The same key expression is used consistently by the Exists Record, Get Record, Add Record, success Update Record, and failure Update Record operations.
+
+**Demonstrated behavior**
+- Same normalized email + same service requested matches the existing record and reuses its lead ID and CRM row.
+- Same normalized email + a different service requested is intended to identify a separate lead record.
+- The duplicate policy has no rolling 30-day expiry comparison: a matching composite key remains a duplicate regardless of submission age.
+
+This does not establish protection against every possible concurrent-submission condition.
 
 ### Stage 4 — CRM record creation and reference tracking
 
@@ -63,8 +69,8 @@ This was a controlled resubmission. It should not be described as an automatic r
 
 - The CRM row reference is important because it allows a later status update to target the existing lead record.
 - Lead existence and notification outcome are separate concepts.
-- The historical error text remained populated after the successful recovery test. The current status field should be used to interpret the latest notification outcome.
-- A narrow test condition was used to trigger the failure demonstration by supplying an invalid recipient for the designated test case. Remove or disable that test-only condition before any real deployment.
+- In the latest controlled recovery test, the same lead ID and CRM row were reused, `duplicate_count` increased from 0 to 1, `notification_status` changed from `FAILED` to `SENT`, and `error_message` was cleared.
+- The hardened failure-test switch requires both exact markers: `source = Scene 5 Failure Test` and `normalized_message = LIFCS_CONTROLLED_FAILURE_TEST`. A controlled test confirmed the failure was recorded; corrected manual resubmission then reused the same lead ID and CRM row and cleared the error after successful notification. This switch remains test-only and must be removed or disabled before real deployment.
 - Do not place live webhook URLs, API keys, passwords, private email addresses, or other credentials in this repository.
 
 ## 4. Pre-deployment checklist
